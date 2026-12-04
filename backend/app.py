@@ -13,7 +13,7 @@ import mcp.server  # noqa: E402, F401 - registers MCP tools
 
 CORS(app, resources={"/*": {"origins": Config.CORS_ORIGINS}})
 
-app.register_blueprint(health_bp, url_prefix="/api")
+app.register_blueprint(health_bp, url_prefix="/api/health")
 
 if __name__ == "__main__":
     app.run(debug=True, port=int(os.getenv("PORT", 5000)))
