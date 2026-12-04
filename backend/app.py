@@ -1,13 +1,15 @@
 import os
 
-from flask import Flask
 from flask_cors import CORS
+from flaskmcp import create_app
 
 from config import Config
 from routes.health import health_bp
 
-app = Flask(__name__)
+app = create_app()
 app.config.from_object(Config)
+
+import mcp.server  # noqa: E402, F401 - registers MCP tools
 
 CORS(app, resources={"/*": {"origins": Config.CORS_ORIGINS}})
 
