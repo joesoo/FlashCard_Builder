@@ -4,6 +4,11 @@ __pycache__/
 *.pyc
 .env
 
+# SQLite
+*.db
+*.db-wal
+*.db-shm
+
 # Frontend / Node
 node_modules/
 .pnp
